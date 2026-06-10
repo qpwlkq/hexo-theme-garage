@@ -1,0 +1,25 @@
+<div class="gg-inv gg-archive">
+  <h1 class="gg-reveal"><%= __('archive_title') %></h1>
+  <% const posts = page.posts.sort('date', -1).toArray(); %>
+  <div class="filters" id="gg-filters">
+    <button type="button" data-tag="" class="on" aria-pressed="true"><%= __('filter_all') %> <%= posts.length %></button>
+    <% site.tags.sort('length', -1).each((t) => { %>
+    <button type="button" data-tag="<%= t.name %>" aria-pressed="false"><%= t.name %> <%= t.length %></button>
+    <% }) %>
+  </div>
+  <div id="gg-archive-list">
+    <% const years = [...new Set(posts.map((p) => p.date.year()))]; %>
+    <% years.forEach((y) => { %>
+    <section class="year-group" data-year-group>
+      <div class="year"><%= y %></div>
+      <% posts.filter((p) => p.date.year() === y).forEach((p) => { %>
+      <a class="row" href="<%- url_for(p.path) %>" data-tags="<%= (p.tags ? p.tags.toArray() : []).map((t) => t.name).join(',') %>">
+        <span class="date"><%= p.date.format('YYYY.MM.DD') %></span>
+        <span class="t"><%= p.title %></span>
+        <span class="arr">→</span>
+      </a>
+      <% }) %>
+    </section>
+    <% }) %>
+  </div>
+</div>

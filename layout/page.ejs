@@ -1,0 +1,21 @@
+<% if (page.portrait) { %>
+<div class="gg-stage gg-about">
+  <div class="grid">
+    <div class="portrait gg-reveal" style="background-image: url('<%- url_for(page.portrait) %>')" aria-label="<%= page.title %>"></div>
+    <div class="text">
+      <p class="gg-kicker gg-reveal"><%= __('nav_about') %> · About</p>
+      <h1 class="gg-reveal d1"><%- (page.heading || page.title).replace(/\n/g, '<br>') %></h1>
+      <div class="bio gg-reveal d2"><%- page.content %></div>
+      <p class="contact gg-reveal d3">
+        <% if (theme.contact.email) { %><a href="mailto:<%= theme.contact.email %>"><%= theme.contact.email %></a><% } %>
+        <% if (theme.contact.github) { %><a href="<%= theme.contact.github %>">GitHub →</a><% } %>
+      </p>
+    </div>
+  </div>
+</div>
+<% } else { %>
+<article class="gg-inv gg-post-page">
+  <h1><%= page.title %></h1>
+  <div class="gg-post-body"><%- page.content %></div>
+</article>
+<% } %>
