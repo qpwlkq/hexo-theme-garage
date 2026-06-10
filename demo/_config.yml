@@ -1,0 +1,34 @@
+title: 秦鹏
+author: 秦鹏
+description: hexo-theme-garage demo
+language: zh-CN
+url: http://localhost:4000
+theme: garage
+permalink: writing/:title/
+# 防止主题符号链接引发循环遍历（themes/garage -> ../../ 包含 demo/ 本身）
+ignore:
+  - "**/themes/garage/demo"
+  - "**/themes/garage/node_modules"
+# 必需：归档/标签/分类页关闭分页（主题的"标签筛选+年份归档"合一页需要全量文章；
+# 这是站点级配置，主题无法代设，README 必须把它列为必需配置）
+archive_generator:
+  per_page: 0
+tag_generator:
+  per_page: 0
+category_generator:
+  per_page: 0
+theme_config:
+  hero:
+    caption: "秦鹏 · Qin Peng"
+  works:
+    - title: 字里行间
+      title_en: Between the Lines
+      summary: 一个给写作者的极简编辑器。
+      status: running
+    - title: 慢邮局
+      title_en: Slow Post
+      summary: 写一封信，寄给一年后的自己。
+      status: archived
+  contact:
+    email: hi@qinpeng.me
+    github: https://github.com/qpwlkq
