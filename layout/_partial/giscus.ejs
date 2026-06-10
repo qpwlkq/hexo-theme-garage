@@ -1,0 +1,17 @@
+<% if (theme.giscus && theme.giscus.repo) { %>
+<div class="gg-comments">
+  <script src="https://giscus.app/client.js"
+    data-repo="<%= theme.giscus.repo %>"
+    data-repo-id="<%= theme.giscus.repo_id %>"
+    data-category="<%= theme.giscus.category %>"
+    data-category-id="<%= theme.giscus.category_id %>"
+    data-mapping="pathname"
+    data-strict="0"
+    data-reactions-enabled="1"
+    data-emit-metadata="0"
+    data-input-position="bottom"
+    data-theme="preferred_color_scheme"
+    data-lang="<%= config.language === 'en' ? 'en' : 'zh-CN' %>"
+    crossorigin="anonymous" async></script>
+</div>
+<% } %>

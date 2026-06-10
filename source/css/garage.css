@@ -267,6 +267,7 @@ body {
 .gg-post-body blockquote { border-left: 3px solid var(--accent); padding-left: 1.2em; margin: 0 0 1.6em; color: var(--inv-dim); }
 .gg-post-body img { max-width: 100%; height: auto; border-radius: 12px; margin: 0 0 1.6em; }
 .gg-post-body hr { border: none; border-top: 1px solid var(--inv-rule); margin: 2.5em 0; }
+.gg-post-page .gg-comments { margin-top: 8vh; max-width: 720px; margin-left: auto; margin-right: auto; }
 .gg-post-page .back { margin-top: 10vh; }
 .gg-post-page .back a { color: var(--inv-dim); text-decoration: none; }
 .gg-post-page .back a:hover { color: var(--inv-link); }

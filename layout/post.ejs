@@ -1,0 +1,10 @@
+<article class="gg-inv gg-post-page">
+  <p class="meta"><%= page.date.format('YYYY.MM.DD') %>
+    <% (page.tags ? page.tags.toArray() : []).forEach((t) => { %><span class="tag">#<%= t.name %></span><% }) %>
+  </p>
+  <h1><%= page.title %></h1>
+  <% if (page.subtitle) { %><p class="en-sub"><%= page.subtitle %></p><% } %>
+  <div class="gg-post-body"><%- page.content %></div>
+  <p class="back"><a href="<%- url_for('/archives/') %>"><%= __('back_to_list') %></a></p>
+  <%- partial('_partial/giscus') %>
+</article>
