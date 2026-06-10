@@ -36,8 +36,9 @@ git clone https://github.com/qpwlkq/hexo-theme-garage themes/garage
 
 ```bash
 npm install hexo-theme-garage
-# 然后把 node_modules/hexo-theme-garage 软链或复制到 themes/garage
 ```
+
+Hexo 5+ 在 `themes/` 目录下找不到主题时会自动回退到 `node_modules/hexo-theme-garage`，安装后设置 `theme: garage` 即可，无需复制或软链。
 
 ### 启用主题
 
@@ -47,7 +48,11 @@ npm install hexo-theme-garage
 theme: garage
 ```
 
-EJS 渲染器已包含在 Hexo 默认依赖中（`hexo-renderer-ejs`），无需额外安装。
+用 `hexo init` 创建的站点已默认包含 `hexo-renderer-ejs`；否则需手动安装：
+
+```bash
+npm install hexo-renderer-ejs
+```
 
 ### 必需的站点配置
 

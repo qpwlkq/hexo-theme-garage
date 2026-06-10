@@ -7,8 +7,8 @@
       <h1 class="gg-reveal d1"><%- (page.heading || page.title).replace(/\n/g, '<br>') %></h1>
       <div class="bio gg-reveal d2"><%- page.content %></div>
       <p class="contact gg-reveal d3">
-        <% if (theme.contact.email) { %><a href="mailto:<%= theme.contact.email %>"><%= theme.contact.email %></a><% } %>
-        <% if (theme.contact.github) { %><a href="<%= theme.contact.github %>">GitHub →</a><% } %>
+        <% if (theme.contact && theme.contact.email) { %><a href="mailto:<%= theme.contact.email %>"><%= theme.contact.email %></a><% } %>
+        <% if (theme.contact && theme.contact.github) { %><a href="<%= theme.contact.github %>">GitHub →</a><% } %>
       </p>
     </div>
   </div>
