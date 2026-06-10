@@ -254,6 +254,19 @@ body {
 .gg-post-body { margin-top: 7vh; font-size: 18px; line-height: 2; }
 .gg-post-body p { margin-bottom: 1.6em; }
 .gg-post-body a { color: var(--inv-link); }
+/* markdown 内容元素（白幕阅读区） */
+.gg-post-body h2, .gg-post-body h3, .gg-post-body h4 { font-weight: 700; letter-spacing: -0.01em; margin: 2em 0 0.6em; }
+.gg-post-body h2 { font-size: 1.5em; }
+.gg-post-body h3 { font-size: 1.25em; }
+.gg-post-body h4 { font-size: 1.05em; }
+.gg-post-body ul, .gg-post-body ol { margin: 0 0 1.6em 1.4em; }
+.gg-post-body li { margin-bottom: 0.4em; }
+.gg-post-body code { font-family: var(--mono); font-size: 0.88em; background: color-mix(in srgb, var(--inv-fg) 7%, transparent); padding: 0.15em 0.45em; border-radius: 6px; }
+.gg-post-body pre { background: #0a0e14; color: #e6e6e6; padding: 18px 20px; border-radius: 12px; overflow-x: auto; margin-bottom: 1.6em; line-height: 1.7; font-size: 14px; }
+.gg-post-body pre code { background: none; padding: 0; font-size: inherit; color: inherit; }
+.gg-post-body blockquote { border-left: 3px solid var(--accent); padding-left: 1.2em; margin: 0 0 1.6em; color: var(--inv-dim); }
+.gg-post-body img { max-width: 100%; height: auto; border-radius: 12px; margin: 0 0 1.6em; }
+.gg-post-body hr { border: none; border-top: 1px solid var(--inv-rule); margin: 2.5em 0; }
 .gg-post-page .back { margin-top: 10vh; }
 .gg-post-page .back a { color: var(--inv-dim); text-decoration: none; }
 .gg-post-page .back a:hover { color: var(--inv-link); }
