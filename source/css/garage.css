@@ -1,0 +1,324 @@
+/* ============================================================
+   hexo-theme-garage — garage.css
+   Ported from demo9/web/src/ with gg- prefix convention.
+   ============================================================ */
+
+/* ---- 1. DESIGN TOKENS + RESET + GLOBAL (from global.css) ---- */
+
+/* 设计 token —— 蓝=静(作者的话) 绿=活(运行中的东西) */
+:root {
+  --bg: #000000;
+  --fg: #f5f5f7;
+  --dim: #6e6e73;
+  --dimmer: #3a3a3c;
+  --rule: rgba(245, 245, 247, 0.12);
+  --accent: #2997ff;
+  --live: #30d158;
+  --inv-bg: #f5f5f7;
+  --inv-fg: #1d1d1f;
+  --inv-dim: #86868b;
+  --inv-rule: rgba(0, 0, 0, 0.14);
+  --inv-link: #0066cc;
+  --card-bg: #0d0d0f;
+  --card-border: #2c2c2e;
+  --sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --mono: Menlo, Consolas, monospace;
+}
+html[data-theme="light"] {
+  --bg: #f5f5f7;
+  --fg: #1d1d1f;
+  --dim: #86868b;
+  --dimmer: #d6d6db;
+  --rule: rgba(0, 0, 0, 0.14);
+  --inv-bg: #000000;
+  --inv-fg: #f5f5f7;
+  --inv-dim: #6e6e73;
+  --inv-rule: rgba(245, 245, 247, 0.16);
+  --inv-link: var(--accent);
+  --card-bg: #ffffff;
+  --card-border: #d6d6db;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition: background-color 0.45s ease, color 0.45s ease;
+}
+::selection { background: var(--accent); color: #000; }
+
+.gg-stage {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12vh 8vw;
+  position: relative;
+}
+.gg-kicker {
+  font-size: clamp(13px, 1.1vw, 16px);
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-bottom: 28px;
+  font-weight: 500;
+}
+.gg-accent { color: var(--accent); }
+.gg-en { color: var(--dim); font-weight: 400; }
+.gg-statement { font-size: clamp(40px, 6.5vw, 104px); font-weight: 700; line-height: 1.12; letter-spacing: -0.02em; text-align: center; }
+
+/* 滚动浮现（keynote 节奏） */
+@media (prefers-reduced-motion: no-preference) {
+  html.js .gg-reveal {
+    opacity: 0;
+    transform: translateY(46px);
+    filter: blur(8px);
+    transition: opacity 1s cubic-bezier(.2,.7,.2,1), transform 1s cubic-bezier(.2,.7,.2,1), filter 1s ease;
+  }
+  html.js .gg-reveal.in { opacity: 1; transform: none; filter: none; }
+  html.js .gg-reveal.d1 { transition-delay: 0.15s; }
+  html.js .gg-reveal.d2 { transition-delay: 0.3s; }
+  html.js .gg-reveal.d3 { transition-delay: 0.45s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gg-reveal { opacity: 1 !important; }
+}
+@keyframes lineIn {
+  from { opacity: 0; transform: translateY(30px); filter: blur(10px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+/* ---- 2. TOPBAR (from TopBar.astro <style>) ---- */
+
+.gg-topbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 400;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 34px; height: 52px;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.4s ease, border-color 0.4s ease;
+}
+.gg-topbar.scrolled {
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border-bottom-color: var(--rule);
+}
+.gg-topbar .brand { color: var(--fg); font-size: 15px; font-weight: 600; letter-spacing: 0.1em; text-decoration: none; transition: color 0.4s ease; }
+.gg-topbar .links { display: flex; gap: 30px; }
+.gg-topbar .links a { color: var(--dim); text-decoration: none; font-size: 13px; letter-spacing: 0.12em; transition: color 0.25s; }
+.gg-topbar .links a:hover { color: var(--fg); }
+/* 与白幕区(.gg-inv)重叠时跟随底色 */
+.gg-topbar.scrolled.on-inv {
+  background: color-mix(in srgb, var(--inv-bg) 70%, transparent);
+  border-bottom-color: var(--inv-rule);
+}
+.gg-topbar.on-inv .brand { color: var(--inv-fg); }
+.gg-topbar.on-inv .links a { color: var(--inv-dim); }
+.gg-topbar.on-inv .links a:hover { color: var(--inv-fg); }
+
+/* ---- 3. HERO (from Hero.astro <style>) ---- */
+
+#gg-opening { min-height: 100vh; }
+.gg-stage .opening-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center; gap: 7vw;
+  width: 100%; max-width: 1280px;
+}
+.gg-stage .portrait {
+  width: 100%; height: clamp(380px, 62vh, 640px);
+  background-color: #161618;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-radius: 20px;
+}
+.gg-stage .photo-caption { margin-top: 18px; color: var(--dim); font-size: 15px; letter-spacing: 0.18em; text-align: center; }
+.gg-stage .ad-line { font-size: clamp(34px, 3.8vw, 62px); font-weight: 700; line-height: 1.18; letter-spacing: -0.02em; }
+.gg-stage .ad-line + .ad-line { margin-top: 0.45em; }
+.gg-stage .ad-line.dim { color: var(--dim); font-weight: 600; font-size: clamp(26px, 2.9vw, 48px); }
+.gg-stage .ad-credit { margin-top: 2.2em; color: var(--dim); font-size: 15px; letter-spacing: 0.12em; }
+.gg-stage .line { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .gg-stage .line { animation: lineIn 1.4s cubic-bezier(.2,.7,.2,1) forwards; }
+}
+@media (prefers-reduced-motion: reduce) { .gg-stage .line { opacity: 1; } }
+.gg-stage .scroll-cue {
+  position: absolute; bottom: 42px; left: 50%; transform: translateX(-50%);
+  color: var(--dim); font-size: 13px; letter-spacing: 0.3em; text-transform: uppercase;
+}
+@media (max-width: 760px) {
+  .gg-stage .opening-grid { grid-template-columns: 1fr; gap: 40px; }
+  .gg-stage .portrait { height: 46vh; }
+}
+
+/* ---- 4. WORK SECTION (from WorkSection.astro <style>) ---- */
+
+.gg-work {
+  min-height: 90vh; display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center; gap: 6vw; padding: 10vh 8vw;
+}
+.gg-work.flip .info { order: 2; }
+.gg-work.flip .visual { order: 1; }
+.gg-work .exp { font-size: 13px; letter-spacing: 0.2em; color: var(--dimmer); font-family: var(--mono); }
+.gg-work .exp .running { color: var(--live); }
+.gg-work .exp .archived { color: var(--dim); }
+.gg-work h3 { font-size: clamp(34px, 3.6vw, 56px); font-weight: 700; letter-spacing: -0.02em; margin-top: 14px; }
+.gg-work .en-sub { display: block; font-size: 0.5em; color: var(--dim); font-weight: 400; margin-top: 8px; }
+.gg-work .info p { margin-top: 20px; font-size: clamp(16px, 1.4vw, 20px); line-height: 1.8; color: var(--dim); max-width: 30em; }
+.gg-work .work-link { display: inline-block; margin-top: 26px; color: var(--accent); text-decoration: none; font-size: 17px; }
+.gg-work .work-link:hover { text-decoration: underline; }
+.gg-work .visual img, .gg-work .placeholder {
+  width: 100%; height: clamp(320px, 52vh, 560px);
+  border-radius: 18px; object-fit: cover;
+}
+.gg-work .placeholder {
+  background: var(--card-bg); border: 1.5px dashed var(--card-border);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--dim); font-size: 14px;
+}
+@media (max-width: 760px) {
+  .gg-work, .gg-work.flip { grid-template-columns: 1fr; gap: 36px; }
+  .gg-work.flip .info { order: 1; }
+  .gg-work.flip .visual { order: 2; }
+}
+
+/* ---- 5. POST LIST / INV SECTION (from PostList.astro <style>) ---- */
+
+.gg-inv {
+  background: var(--inv-bg); color: var(--inv-fg);
+  padding: 16vh 8vw;
+  transition: background-color 0.45s ease, color 0.45s ease;
+}
+.gg-inv .gg-kicker { color: var(--inv-dim); }
+.gg-inv .head { font-size: clamp(40px, 5.4vw, 88px); font-weight: 700; letter-spacing: -0.02em; text-align: center; }
+.gg-inv .post-list { margin-top: 9vh; max-width: 920px; margin-left: auto; margin-right: auto; display: flex; flex-direction: column; }
+.gg-inv .post {
+  display: flex; align-items: baseline; gap: 28px; padding: 34px 6px;
+  border-top: 1px solid var(--inv-rule);
+  text-decoration: none; color: inherit;
+  transition: padding-left 0.3s cubic-bezier(.2,.7,.2,1);
+}
+.gg-inv .post:last-of-type { border-bottom: 1px solid var(--inv-rule); }
+.gg-inv .post:hover { padding-left: 22px; }
+.gg-inv .post:hover .t { color: var(--inv-link); }
+.gg-inv .date { font-size: 14px; color: var(--inv-dim); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.gg-inv .t { font-size: clamp(22px, 2.4vw, 34px); font-weight: 600; transition: color 0.2s; }
+.gg-inv .en-sub { font-size: 15px; color: var(--inv-dim); margin-left: auto; white-space: nowrap; }
+.gg-inv .arr { color: var(--inv-link); font-size: 20px; transition: transform 0.3s; }
+.gg-inv .post:hover .arr { transform: translateX(8px); }
+.gg-inv .all-posts { margin-top: 44px; text-align: center; }
+.gg-inv .all-posts a { color: var(--inv-dim); text-decoration: none; font-size: 16px; }
+.gg-inv .all-posts a:hover { color: var(--inv-link); }
+@media (max-width: 760px) { .gg-inv .en-sub { display: none; } }
+
+/* ---- 6. ARCHIVE PAGE (from writing/index.astro + WritingIndex.svelte <style>) ---- */
+
+.gg-archive { min-height: 100vh; padding: 18vh 8vw 10vh; }
+.gg-archive h1 { font-size: clamp(44px, 6vw, 92px); font-weight: 800; }
+.gg-archive .filters { display: flex; gap: 10px; flex-wrap: wrap; margin: 40px 0 20px; }
+.gg-archive .filters button {
+  background: none; border: 1px solid var(--inv-rule); border-radius: 999px;
+  color: var(--inv-dim); padding: 7px 16px; font-size: 13px; cursor: pointer;
+  transition: all 0.2s;
+}
+.gg-archive .filters button.on { background: var(--inv-fg); color: var(--inv-bg); border-color: var(--inv-fg); }
+.gg-archive .year-group { margin-top: 48px; }
+.gg-archive .year { font-size: clamp(60px, 8vw, 120px); font-weight: 800; color: var(--inv-rule); line-height: 1; }
+.gg-archive .row {
+  display: flex; align-items: baseline; gap: 22px; padding: 22px 4px;
+  border-bottom: 1px solid var(--inv-rule);
+  text-decoration: none; color: inherit; transition: padding-left 0.3s;
+}
+.gg-archive .row:hover { padding-left: 16px; }
+.gg-archive .row:hover .t { color: var(--inv-link); }
+.gg-archive .date { font-size: 13px; color: var(--inv-dim); font-variant-numeric: tabular-nums; }
+.gg-archive .t { font-size: clamp(18px, 2vw, 26px); font-weight: 600; transition: color 0.2s; }
+.gg-archive .arr { margin-left: auto; color: var(--inv-link); }
+
+/* ---- 7. POST PAGE (from writing/[...slug].astro <style>) ---- */
+/* :global(p) / :global(a) rewritten as descendant selectors under .gg-post-body */
+
+.gg-post-page { min-height: 100vh; padding: 18vh 8vw 10vh; }
+.gg-post-page > * { max-width: 720px; margin-left: auto; margin-right: auto; }
+.gg-post-page .meta { color: var(--inv-dim); font-size: 14px; }
+.gg-post-page .tag { margin-left: 10px; }
+.gg-post-page h1 { font-size: clamp(36px, 5vw, 72px); font-weight: 800; margin-top: 14px; letter-spacing: -0.02em; }
+.gg-post-page .en-sub { color: var(--inv-dim); margin-top: 10px; }
+.gg-post-body { margin-top: 7vh; font-size: 18px; line-height: 2; }
+.gg-post-body p { margin-bottom: 1.6em; }
+.gg-post-body a { color: var(--inv-link); }
+.gg-post-page .back { margin-top: 10vh; }
+.gg-post-page .back a { color: var(--inv-dim); text-decoration: none; }
+.gg-post-page .back a:hover { color: var(--inv-link); }
+
+/* ---- 8. ABOUT PAGE (from about.astro <style>) ---- */
+
+.gg-about { min-height: 100vh; }
+.gg-about .grid {
+  display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 7vw; align-items: center; width: 100%; max-width: 1180px;
+}
+.gg-about .portrait {
+  width: 100%; height: clamp(340px, 56vh, 560px);
+  background-color: #161618;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-radius: 20px;
+}
+.gg-about h1 { font-size: clamp(38px, 4.6vw, 72px); font-weight: 800; line-height: 1.25; }
+.gg-about .bio { margin-top: 28px; color: var(--dim); font-size: clamp(16px, 1.4vw, 20px); line-height: 2; max-width: 30em; }
+.gg-about .contact { margin-top: 36px; display: flex; gap: 26px; }
+.gg-about .contact a { color: var(--accent); text-decoration: none; font-size: 18px; }
+.gg-about .contact a:hover { text-decoration: underline; }
+@media (max-width: 760px) { .gg-about .grid { grid-template-columns: 1fr; gap: 40px; } }
+
+/* ---- 9. FOOTER + THEME TOGGLE (from Base.astro footer + ThemeToggle.svelte <style>) ---- */
+
+.gg-footer {
+  padding: 60px 8vw 70px;
+  display: flex; justify-content: space-between; align-items: baseline;
+  color: var(--dim); font-size: 13px; letter-spacing: 0.08em;
+}
+.gg-footer .sig { font-size: 15px; color: var(--fg); }
+.gg-footer .footer-links { display: flex; gap: 22px; }
+.gg-footer .footer-links a { color: var(--dim); text-decoration: none; transition: color 0.2s; }
+.gg-footer .footer-links a:hover { color: var(--fg); }
+
+#gg-theme-toggle {
+  position: fixed; right: 26px; bottom: 26px; z-index: 300;
+  width: 42px; height: 42px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--rule);
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  backdrop-filter: blur(12px);
+  color: var(--dim); cursor: pointer; font-size: 18px;
+  transition: color 0.25s, transform 0.25s;
+}
+#gg-theme-toggle:hover { color: var(--fg); transform: scale(1.1); }
+#gg-theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---- 10. CONTACT MAIL BUTTON (from TerminalTeaser.astro — .mail only) ---- */
+
+#gg-contact .mail {
+  margin-top: 44px; display: inline-block;
+  color: var(--accent); font-size: clamp(18px, 1.8vw, 26px); text-decoration: none;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  padding: 16px 44px; border-radius: 999px;
+  transition: background 0.3s, color 0.3s, transform 0.3s;
+}
+#gg-contact .mail:hover { background: var(--accent); color: var(--bg); transform: scale(1.04); }
+
+/* ---- 11. CONTACT ACT (new — Step 3) ---- */
+
+#gg-contact .headline { font-size: clamp(40px, 6vw, 96px); font-weight: 800; text-align: center; }
+#gg-contact .social { margin-top: 30px; display: flex; gap: 26px; justify-content: center; }
+#gg-contact .social a { color: var(--dim); text-decoration: none; font-size: 15px; letter-spacing: 0.06em; transition: color 0.2s; }
+#gg-contact .social a:hover { color: var(--fg); }
