@@ -46,6 +46,8 @@ Hexo 5+ 在 `themes/` 目录下找不到主题时会自动回退到 `node_module
 
 ```yaml
 theme: garage
+# 推荐 permalink（与主题的 /writing/ 美学一致；其他 permalink 也完全可用）
+permalink: writing/:title/
 ```
 
 用 `hexo init` 创建的站点已默认包含 `hexo-renderer-ejs`；否则需手动安装：
@@ -91,7 +93,7 @@ category_generator:
 | `nav.about` | `"/about/"` | 菜单栏"关于"链接目标 |
 | `works` | 示例条目一条 | 作品列表，每条含 `title`/`title_en`/`summary`/`status`/`demo_url`/`image`；**设为 `null` 或省略则整个作品幕不渲染** |
 | `works[].status` | `running` | `running`（运行中）或 `archived`（已归档） |
-| `contact` | 示例邮箱/GitHub | 联系幕配置；**省略整个 `contact` 键则联系幕不渲染** |
+| `contact` | 示例邮箱/GitHub | 联系幕配置；设为 `contact: ~` 则联系幕不渲染（深合并机制下省略该键不会覆盖默认值） |
 | `contact.heading` | `"好的想法值得一封信。"` | 联系幕大标题 |
 | `contact.email` | `you@example.com` | 邮箱地址，留空则不显示邮件按钮 |
 | `contact.github` | `https://github.com/you` | GitHub 链接，留空则不显示 |
@@ -179,7 +181,7 @@ theme_config:
 
 **Q：如何隐藏联系幕？**
 
-不在 `theme_config` 中配置 `contact` 键（或删除该块）即可，联系幕完整隐藏。
+在 `theme_config` 中显式置空：`contact: ~`。注意：仅省略/删除该键**无效**——Hexo 会深合并主题默认配置，默认的 contact 值仍会生效（与隐藏实验台的 `works: ~` 同理）。
 
 **Q：有哪些推荐搭配插件？**
 
