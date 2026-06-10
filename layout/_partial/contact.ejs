@@ -1,0 +1,10 @@
+<section class="gg-stage" id="gg-contact">
+  <h2 class="headline gg-reveal"><%= theme.contact.heading %></h2>
+  <% if (theme.contact.email) { %>
+  <a class="mail gg-reveal d1" href="mailto:<%= theme.contact.email %>"><%= theme.contact.email %></a>
+  <% } %>
+  <div class="social gg-reveal d2">
+    <% if (theme.contact.github) { %><a href="<%= theme.contact.github %>">GitHub</a><% } %>
+    <a href="<%- url_for(theme.nav.about) %>"><%= __('nav_about') %> →</a>
+  </div>
+</section>

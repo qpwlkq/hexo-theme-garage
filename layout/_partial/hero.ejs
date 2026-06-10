@@ -1,0 +1,17 @@
+<section class="gg-stage" id="gg-opening">
+  <div class="opening-grid">
+    <div class="opening-photo line" style="animation-delay: 0.2s;">
+      <div class="portrait" style="background-image: url('<%- url_for(theme.hero.portrait) %>')" aria-label="<%= theme.hero.caption %>"></div>
+      <p class="photo-caption"><%= theme.hero.caption %></p>
+    </div>
+    <div class="opening-words">
+      <% let delay = 0.6; theme.hero.lines.forEach((l) => { %>
+      <p class="ad-line<%= l.dim ? ' dim' : '' %> line" style="animation-delay: <%= delay.toFixed(1) %>s;"><%= l.text %></p>
+      <% delay += l.dim ? 0.6 : 0.8; }) %>
+      <% if (theme.hero.credit) { %>
+      <p class="ad-credit line" style="animation-delay: <%= (delay + 0.1).toFixed(1) %>s;"><%= theme.hero.credit %></p>
+      <% } %>
+    </div>
+  </div>
+  <div class="scroll-cue"><%= __('scroll_cue') %></div>
+</section>

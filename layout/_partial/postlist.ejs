@@ -1,0 +1,15 @@
+<section class="gg-inv" id="writing">
+  <p class="gg-kicker gg-reveal" style="text-align:center"><%= __('writing_kicker') %></p>
+  <h2 class="head gg-reveal d1"><%= __('writing_head') %></h2>
+  <div class="post-list">
+    <% site.posts.sort('date', -1).limit(theme.latest_posts || 4).each((p, i) => { %>
+    <a class="post gg-reveal<%= i > 0 ? ' d' + Math.min(i, 3) : '' %>" href="<%- url_for(p.path) %>">
+      <span class="date"><%= p.date.format('YYYY.MM') %></span>
+      <span class="t"><%= p.title %></span>
+      <% if (p.subtitle) { %><span class="en-sub"><%= p.subtitle %></span><% } %>
+      <span class="arr">→</span>
+    </a>
+    <% }) %>
+  </div>
+  <p class="all-posts gg-reveal"><a href="<%- url_for('/archives/') %>"><%= __('all_posts') %></a></p>
+</section>
