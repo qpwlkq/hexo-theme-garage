@@ -3,3 +3,4 @@ demo/public/
 demo/db.json
 demo/.deploy_git/
 .DS_Store
+demo/_multiconfig.yml
