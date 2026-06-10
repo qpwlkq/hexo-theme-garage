@@ -1,3 +1,4 @@
+<% if ((theme.works || []).length) { %>
 <section class="gg-stage" id="works" style="min-height: 70vh;">
   <p class="gg-kicker gg-reveal"><%= __('works_kicker') %></p>
   <h2 class="gg-statement gg-reveal d1"><%= __('works_statement_a') %><span class="gg-accent"><%= __('works_statement_b') %></span>。<br><span class="gg-en" style="font-size:0.45em"><%= __('works_statement_en') %></span></h2>
@@ -15,3 +16,4 @@
   </div>
 </section>
 <% }) %>
+<% } %>
