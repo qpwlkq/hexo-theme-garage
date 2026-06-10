@@ -1,0 +1,40 @@
+# hexo-theme-garage 主题配置
+accent: "#2997ff"
+
+hero:
+  portrait: /img/me.jpg
+  caption: "你的名字 · Your Name"
+  lines:
+    - { text: "Here's to the crazy ones.", dim: false }
+    - { text: "The misfits.", dim: true }
+    - { text: "The rebels.", dim: true }
+    - { text: "The troublemakers.", dim: true }
+    - { text: "The round pegs in the square holes.", dim: true }
+    - { text: "The ones who see things differently.", dim: false }
+  credit: '— Apple, "Think Different" (1997)'
+
+nav:
+  works: "/#works"
+  writing: "/archives/"
+  about: "/about/"
+
+works:
+  - title: 字里行间
+    title_en: Between the Lines
+    summary: 一个给写作者的极简编辑器。
+    status: running        # running | archived
+    demo_url:
+    image:
+
+contact:
+  heading: 好的想法值得一封信。
+  email: you@example.com
+  github: https://github.com/you
+
+giscus:
+  repo:
+  repo_id:
+  category:
+  category_id:
+
+latest_posts: 4

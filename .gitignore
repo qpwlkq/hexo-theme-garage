@@ -1,0 +1,5 @@
+node_modules/
+demo/public/
+demo/db.json
+demo/.deploy_git/
+.DS_Store

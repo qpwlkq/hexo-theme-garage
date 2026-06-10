@@ -1,0 +1,10 @@
+{
+  "name": "hexo-theme-garage",
+  "version": "0.1.0",
+  "description": "A keynote-style personal homepage theme for Hexo — Here's to the crazy ones.",
+  "keywords": ["hexo", "hexo-theme", "theme", "dark", "keynote", "personal-homepage"],
+  "license": "MIT",
+  "author": "qpwlkq",
+  "repository": { "type": "git", "url": "https://github.com/qpwlkq/hexo-theme-garage.git" },
+  "files": ["layout", "source", "languages", "_config.yml", "LICENSE", "README.md"]
+}
