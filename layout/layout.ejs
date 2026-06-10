@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="<%= config.language || 'zh-CN' %>">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="<%= page.description || config.description || config.title %>">
+<title><%= page.title ? page.title + ' — ' + config.title : config.title %></title>
+<script>
+  // 首帧防闪：标记 JS 可用 + 恢复主题
+  document.documentElement.classList.add('js');
+  var t = localStorage.getItem('garage-theme');
+  if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+</script>
+<% if (theme.accent && theme.accent !== '#2997ff') { %>
+<style>:root { --accent: <%= theme.accent %>; }</style>
+<% } %>
+<link rel="stylesheet" href="<%- url_for('css/garage.css') %>">
+</head>
+<body>
+<%- partial('_partial/topbar') %>
+<main><%- body %></main>
+<button type="button" id="gg-theme-toggle" aria-label="<%= __('theme_toggle') %>">◐</button>
+<footer class="gg-footer">
+  <span class="sig"><%= config.author || config.title %> © <%= new Date().getFullYear() %></span>
+  <span class="footer-links">
+    <% if (theme.contact && theme.contact.email) { %><a href="mailto:<%= theme.contact.email %>"><%= __('contact_email') %></a><% } %>
+    <% if (theme.contact && theme.contact.github) { %><a href="<%= theme.contact.github %>">GitHub</a><% } %>
+  </span>
+  <span>Stay hungry, stay foolish.</span>
+</footer>
+<script src="<%- url_for('js/garage.js') %>"></script>
+</body>
+</html>

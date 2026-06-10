@@ -1,0 +1,8 @@
+<nav class="gg-topbar" id="gg-topbar">
+  <a class="brand" href="<%- url_for('/') %>"><%= config.title %></a>
+  <div class="links">
+    <a href="<%- url_for(theme.nav.works) %>"><%= __('nav_works') %></a>
+    <a href="<%- url_for(theme.nav.writing) %>"><%= __('nav_writing') %></a>
+    <a href="<%- url_for(theme.nav.about) %>"><%= __('nav_about') %></a>
+  </div>
+</nav>
